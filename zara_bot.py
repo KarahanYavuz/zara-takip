@@ -43,7 +43,7 @@ def check_stock():
           print(f"Kontrol ediliyor: {url} (Bedenler: {target_sizes})")
 
           page.goto(url, wait_until="networkidle", timeout=60000)
-
+          print(f"Sayfa başlığı: {page.title()}")
           for target_size in target_sizes:
               size_elements = page.locator("button, li, div").filter(has_text=target_size)
               count = size_elements.count()
