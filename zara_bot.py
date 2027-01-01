@@ -6,19 +6,19 @@ from playwright.sync_api import sync_playwright
 PRODUCTS = [
     {
         "url": "https://www.zara.com/tr/tr/regular-fit-triko-polo-t-shirt-p00304427.html?v1=545461878&v2=2585095",
-        "size": ["L","XL"],
+        "sizes": ["L","XL"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-kollu-bol-kesim-t-shirt-p03641837.html?v1=562548491",
-        "size": ["S","M"],
+        "sizes": ["S","M"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-kollu-bol-kesim-t-shirt-p03641837.html?v1=562548493",
-        "size": ["S","M"],
+        "sizes": ["S","M"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-duz-pantolon-p03641839.html?v1=562548495",
-        "size": "S",
+        "sizes": ["S"],
     },
 ]
 
@@ -37,29 +37,30 @@ def check_stock():
         )
         page = context.new_page()
 
-        for product in PRODUCTS:
-            url = product["url"]
-            target_size = product["size"]
-            print(f"Kontrol ediliyor: {url} (Beden: {target_size})")
+       for product in PRODUCTS:
+          url = product["url"]
+          target_sizes = product["sizes"]
+          print(f"Kontrol ediliyor: {url} (Bedenler: {target_sizes})")
 
-            page.goto(url, wait_until="networkidle", timeout=60000)
-            size_elements = page.locator("button, li, div").filter(has_text=target_size)
-            count = size_elements.count()
+          page.goto(url, wait_until="networkidle", timeout=60000)
 
-            found = False
-            for i in range(count):
-                el = size_elements.nth(i)
-                text = (el.inner_text() or "").strip()
-                classes = (el.get_attribute("class") or "").lower()
-                if text == target_size and "out-of-stock" not in classes and "disabled" not in classes:
-                    send_telegram(f"Stok geldi! Beden: {target_size}\n{url}")
-                    print(f"Stok bulundu ve bildirim gönderildi: {target_size}")
-                    found = True
-                    break
+          for target_size in target_sizes:
+              size_elements = page.locator("button, li, div").filter(has_text=target_size)
+              count = size_elements.count()
 
-            if not found:
-                print(f"Henüz stok yok: {target_size}")
+              found = False
+              for i in range(count):
+                  el = size_elements.nth(i)
+                  text = (el.inner_text() or "").strip()
+                  classes = (el.get_attribute("class") or "").lower()
+                  if text == target_size and "out-of-stock" not in classes and "disabled" not in classes:
+                      send_telegram(f"Stok geldi! Beden: {target_size}\n{url}")
+                      print(f"Stok bulundu ve bildirim gönderildi: {target_size}")
+                      found = True
+                      break
 
+              if not found:
+                  print(f"Henüz stok yok: {target_size}")
         browser.close()
 
 if __name__ == "__main__":
