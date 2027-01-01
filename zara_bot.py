@@ -49,6 +49,7 @@ def check_stock():
             soup = BeautifulSoup(response.text, "html.parser")
             title = soup.title.string.strip() if soup.title and soup.title.string else "Başlık yok"
             print(f"Sayfa başlığı: {title}")
+            print(f"Gelen içerik (ilk 300 karakter): {response.text[:300]}")
 
             if response.status_code != 200 or "Access Denied" in title:
                 print("Zara erişimi engelledi.")
