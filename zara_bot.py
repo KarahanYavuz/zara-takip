@@ -18,7 +18,7 @@ PRODUCTS = [
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-duz-pantolon-p03641839.html?v1=562548495",
-        "sizes": ["S"],
+        "sizes": ["S","M"],
     },
 ]
 
