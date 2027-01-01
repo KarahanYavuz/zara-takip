@@ -2,7 +2,7 @@ name: Zara Stok Takip
 
 on:
   schedule:
-    - cron: '*/2 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -10,13 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+
       - name: Kütüphaneleri kur
-        run: |
-          pip install playwright requests
-          playwright install chromium
+        run: pip install curl_cffi requests beautifulsoup4
+
       - name: Stoğu kontrol et
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
