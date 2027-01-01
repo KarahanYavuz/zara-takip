@@ -37,7 +37,7 @@ def check_stock():
         )
         page = context.new_page()
 
-       for product in PRODUCTS:
+        for product in PRODUCTS:
           url = product["url"]
           target_sizes = product["sizes"]
           print(f"Kontrol ediliyor: {url} (Bedenler: {target_sizes})")
