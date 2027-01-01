@@ -6,15 +6,15 @@ from playwright.sync_api import sync_playwright
 PRODUCTS = [
     {
         "url": "https://www.zara.com/tr/tr/regular-fit-triko-polo-t-shirt-p00304427.html?v1=545461878&v2=2585095",
-        "size": "L","XL",
+        "size": ["L","XL"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-kollu-bol-kesim-t-shirt-p03641837.html?v1=562548491",
-        "size": "S","M",
+        "size": ["S","M"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-kollu-bol-kesim-t-shirt-p03641837.html?v1=562548493",
-        "size": "S","M",
+        "size": ["S","M"],
     },
     {
         "url": "https://www.zara.com/tr/tr/uzun-duz-pantolon-p03641839.html?v1=562548495",
@@ -64,4 +64,3 @@ def check_stock():
 
 if __name__ == "__main__":
     check_stock()
-      
